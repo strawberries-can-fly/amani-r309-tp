@@ -48,7 +48,6 @@ public class ColorActivity extends AppCompatActivity {
         startInactivityTimer();
 
         btnGetColorName.setOnClickListener(v -> {
-            // Reset inactivity timer on interaction
             resetInactivityTimer();
 
             String rStr = etRedInput.getText().toString();
@@ -56,7 +55,7 @@ public class ColorActivity extends AppCompatActivity {
             String bStr = etBlueInput.getText().toString();
 
             if (rStr.isEmpty() || gStr.isEmpty() || bStr.isEmpty()) {
-                Toast.makeText(this, "Veuillez entrer les 3 valeurs RGB !", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Veuillez entrer les valeurs RGB !", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -65,13 +64,10 @@ public class ColorActivity extends AppCompatActivity {
             int blueVal = Integer.parseInt(bStr);
 
             String colorName = getClosestColorName(redVal, greenVal, blueVal);
-            Toast.makeText(this, "Couleur la plus proche : " + colorName + " (Amani B2)", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Couleur : " + colorName + " (Amani B2)", Toast.LENGTH_LONG).show();
         });
 
-        btnLightOn.setOnClickListener(v -> {
-            // Return to previous screen or restore lights
-            finish();
-        });
+        btnLightOn.setOnClickListener(v -> finish());
     }
 
     private void startInactivityTimer() {
@@ -80,9 +76,8 @@ public class ColorActivity extends AppCompatActivity {
             rootLayoutColor.setBackgroundColor(Color.BLACK);
             btnGetColorName.setVisibility(View.GONE);
             btnLightOn.setVisibility(View.VISIBLE);
-            Toast.makeText(WizardColorActivity.class.cast(this), "Inactivité > 30s : Écran noir !", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Inactivite > 30s : Ecran noir", Toast.LENGTH_SHORT).show();
         };
-        // 30 seconds inactivity timer
         handler.postDelayed(inactivityRunnable, 30000);
     }
 
@@ -94,13 +89,25 @@ public class ColorActivity extends AppCompatActivity {
     }
 
     private String getClosestColorName(int r, int g, int b) {
-        if (r > 200 && g < 50 && b < 50) return "Rouge Vif";
-        if (r < 50 && g > 200 && b < 50) return "Vert Pur";
-        if (r < 50 && g < 50 && b > 200) return "Bleu Profond";
-        if (r > 200 && g > 200 && b > 200) return "Blanc";
-        if (r < 50 && g < 50 && b < 50) return "Noir";
-        if (r > 200 && g > 200 && b < 50) return "Jaune";
-        return "Couleur Personnalisée (RGB)";
+        // Precise color naming based on RGB values
+        if (r > 220 && g < 50 && b < 50) return "Rouge Vif";
+        if (r < 50 && g > 220 && b < 50) return "Vert Pur";
+        if (r < 50 && g < 50 && b > 220) return "Bleu Pur";
+        if (r > 220 && g > 220 && b > 220) return "Blanc";
+        if (r < 30 && g < 30 && b < 30) return "Noir";
+        if (r > 220 && g > 220 && b < 50) return "Jaune";
+        if (r > 220 && g > 120 && b < 50) return "Orange";
+        if (r > 220 && g < 100 && b > 220) return "Rose / Magenta";
+        if (r < 100 && g > 150 && b > 150) return "Cyan / Turquoise";
+        if (r > 120 && g < 50 && b > 120) return "Violet";
+        if (r > 120 && g > 60 && b < 30) return "Marron";
+        if (r > 150 && g > 150 && b > 150) return "Gris Clair";
+        if (r < 100 && g < 100 && b < 100) return "Gris Foncé";
+
+        // Fallback relative dominance
+        if (r >= g && r >= b) return "Rouge Nuancé";
+        if (g >= r && g >= b) return "Vert Nuancé";
+        return "Bleu Nuancé";
     }
 
     @Override

@@ -15,14 +15,24 @@
         android:textSize="22sp"
         android:textStyle="bold"
         android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Alternez entre Gauche et Droite. Evitez l'inactivité de 2s (écran noir)."
+        android:textSize="13sp"
+        android:textColor="#555555"
+        android:gravity="center"
         android:layout_marginBottom="16dp" />
 
     <TextView
         android:id="@+id/tvInstruction"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Préparez-vous..."
-        android:textSize="18sp"
+        android:text="Appuyez sur Lancer pour commencer"
+        android:textSize="16sp"
+        android:textStyle="bold"
         android:textColor="@android:color/holo_red_dark"
         android:gravity="center"
         android:layout_marginBottom="16dp" />
@@ -34,21 +44,21 @@
         android:text="Temps : 10s"
         android:textSize="20sp"
         android:textStyle="bold"
-        android:layout_marginBottom="32dp" />
+        android:layout_marginBottom="24dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="200dp"
+        android:layout_height="180dp"
         android:orientation="horizontal"
-        android:layout_marginBottom="32dp">
+        android:layout_marginBottom="24dp">
 
         <Button
             android:id="@+id/btnLeft"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="Pseudo-Page GAUCHE"
-            android:textSize="16sp"
+            android:text="Page GAUCHE"
+            android:textSize="15sp"
             android:layout_marginEnd="8dp" />
 
         <Button
@@ -56,8 +66,8 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="Pseudo-Page DROITE"
-            android:textSize="16sp"
+            android:text="Page DROITE"
+            android:textSize="15sp"
             android:layout_marginStart="8dp" />
     </LinearLayout>
 

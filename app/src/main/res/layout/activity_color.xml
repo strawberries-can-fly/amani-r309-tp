@@ -11,7 +11,7 @@
         android:id="@+id/tvTitleColor"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="🎨 ColorActivity (WizardColor)"
+        android:text="ColorActivity (WizardColor)"
         android:textSize="22sp"
         android:textStyle="bold"
         android:layout_marginTop="16dp"
@@ -20,7 +20,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Entrez les valeurs RGB. Attention : si vous restez inactif plus de 30 secondes sans cliquer sur 'Get Color Name', l'écran deviendra noir !"
+        android:text="Entrez les valeurs RGB. Inactivité de 30s = écran noir."
         android:textSize="13sp"
         android:textColor="#555555"
         android:gravity="center"
@@ -54,14 +54,14 @@
         android:id="@+id/btnGetColorName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="🔍 Get Color Name"
+        android:text="Get Color Name"
         android:layout_marginBottom="16dp" />
 
     <Button
         android:id="@+id/btnLightOn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="💡 Light On (Allumer)"
+        android:text="Light On"
         android:visibility="gone"
         android:backgroundTint="@android:color/holo_orange_dark" />
 
