@@ -8,18 +8,26 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="WizardColor (TP2/TP3)"
+        android:text="🎨 WizardColor (TP2/TP3)"
         android:textSize="22sp"
         android:textStyle="bold"
         android:layout_marginTop="16dp"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ajustez les curseurs RGB pour composer votre couleur en temps réel, puis testez ColorActivity."
+        android:textSize="13sp"
+        android:textColor="#555555"
         android:layout_marginBottom="16dp" />
 
     <View
         android:id="@+id/colorPreview"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="90dp"
         android:background="#000000"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="12dp" />
 
     <TextView
         android:id="@+id/tvRgbValues"
@@ -27,52 +35,53 @@
         android:layout_height="wrap_content"
         android:text="R: 0, G: 0, B: 0"
         android:textSize="16sp"
-        android:layout_marginBottom="16dp" />
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Rouge (0 - 255)" />
+        android:text="🔴 Rouge (0 - 255)" />
     <SeekBar
         android:id="@+id/sbRed"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:max="255"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="12dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Vert (0 - 255)" />
+        android:text="🟢 Vert (0 - 255)" />
     <SeekBar
         android:id="@+id/sbGreen"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:max="255"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="12dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Bleu (0 - 255)" />
+        android:text="🔵 Bleu (0 - 255)" />
     <SeekBar
         android:id="@+id/sbBlue"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:max="255"
-        android:layout_marginBottom="24dp" />
+        android:layout_marginBottom="16dp" />
 
     <Button
         android:id="@+id/btnColorize"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Colorize"
-        android:layout_marginBottom="12dp" />
+        android:text="✨ Colorize"
+        android:layout_marginBottom="10dp" />
 
     <Button
         android:id="@+id/btnGoColorActivity"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Aller à ColorActivity (Swipe)" />
+        android:text="➡️ Aller à ColorActivity" />
 
 </LinearLayout>

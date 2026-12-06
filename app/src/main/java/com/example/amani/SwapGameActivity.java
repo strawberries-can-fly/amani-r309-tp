@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,10 +18,10 @@ import java.util.Random;
 public class SwapGameActivity extends AppCompatActivity {
 
     private LinearLayout rootLayout;
-    private TextView tvTitle, tvInstruction, tvTimer;
+    private TextView tvInstruction, tvTimer;
     private Button btnLeft, btnRight, btnStartGame;
 
-    private Handler handler = new Handler(Looper.getMainLooper());
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private Runnable timerRunnable;
 
     private int timeLeft = 10;
@@ -36,7 +37,6 @@ public class SwapGameActivity extends AppCompatActivity {
         setContentView(R.layout.activity_swap_game);
 
         rootLayout = findViewById(R.id.rootLayout);
-        tvTitle = findViewById(R.id.tvTitle);
         tvInstruction = findViewById(R.id.tvInstruction);
         tvTimer = findViewById(R.id.tvTimer);
         btnLeft = findViewById(R.id.btnLeft);
@@ -53,6 +53,7 @@ public class SwapGameActivity extends AppCompatActivity {
                 isLeftSide = true;
                 lastSwapTime = System.currentTimeMillis();
                 updatePageVisuals();
+                Toast.makeText(this, "Vous êtes sur GAUCHE", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -61,6 +62,7 @@ public class SwapGameActivity extends AppCompatActivity {
                 isLeftSide = false;
                 lastSwapTime = System.currentTimeMillis();
                 updatePageVisuals();
+                Toast.makeText(this, "Vous êtes sur DROITE", Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -73,25 +75,22 @@ public class SwapGameActivity extends AppCompatActivity {
         btnStartGame.setVisibility(View.GONE);
         setSwapButtonsEnabled(true);
         rootLayout.setBackgroundColor(Color.WHITE);
+        tvTimer.setVisibility(View.VISIBLE);
 
         // Random target assignment (Left or Right)
         Random random = new Random();
         targetLeftSide = random.nextBoolean();
         String targetName = targetLeftSide ? "GAUCHE" : "DROITE";
 
-        // Popup for 3 seconds indicating target
+        // Popup indicating target clearly
         new AlertDialog.Builder(this)
-                .setTitle("Objectif SwapGame")
-                .setMessage("Pour gagner, vous devez finir sur la pseudo-page : " + targetName + " !\n(Amani B2)")
+                .setTitle("🎮 Objectif SwapGame")
+                .setMessage("Pour gagner, terminez sur la page : " + targetName + " !\n\nSwappez régulièrement entre Gauche et Droite pour ne pas geler (écran noir après 2s d'inactivité).\n\n(Amani B2)")
+                .setPositiveButton("C'est parti !", (dialog, which) -> dialog.dismiss())
                 .setCancelable(false)
                 .show();
 
-        handler.postDelayed(() -> {
-            // Dismiss dialog automatically after 3 seconds or user can proceed
-            // We can also let it auto dismiss or keep playing
-        }, 3000);
-
-        tvInstruction.setText("Objectif : Être à " + targetName);
+        tvInstruction.setText("🎯 Objectif à atteindre : " + targetName + " (Swappez !)");
 
         // Countdown timer using Handler
         timerRunnable = new Runnable() {
@@ -100,12 +99,7 @@ public class SwapGameActivity extends AppCompatActivity {
                 if (!isGameRunning) return;
 
                 timeLeft--;
-                tvTimer.setText("Temps : " + timeLeft + "s");
-
-                // After 5 seconds, timer text/visibility disappears as requested in spec
-                if (timeLeft <= 5) {
-                    tvTimer.setVisibility(View.INVISIBLE);
-                }
+                tvTimer.setText("Temps restant : " + timeLeft + "s");
 
                 // Check inactivity freeze (if no swap made in last 2 seconds)
                 long timeSinceLastSwap = System.currentTimeMillis() - lastSwapTime;
@@ -127,7 +121,8 @@ public class SwapGameActivity extends AppCompatActivity {
     private void triggerFreeze() {
         isFrozen = true;
         rootLayout.setBackgroundColor(Color.BLACK);
-        tvInstruction.setText("FROZEN ! Écran noir (1s)...");
+        tvInstruction.setText("❄️ FREEZE ! Écran noir (1s d'inactivité)...");
+        Toast.makeText(this, "Freeze ! Inactivité de 2s détectée", Toast.LENGTH_SHORT).show();
 
         // Wait 1 second before unfrosting and auto-swapping
         handler.postDelayed(() -> {
@@ -138,7 +133,8 @@ public class SwapGameActivity extends AppCompatActivity {
             isLeftSide = !isLeftSide;
             lastSwapTime = System.currentTimeMillis();
             updatePageVisuals();
-            tvInstruction.setText("Reprise du jeu !");
+            String targetName = targetLeftSide ? "GAUCHE" : "DROITE";
+            tvInstruction.setText("🎯 Objectif : " + targetName + " | Reprise !");
         }, 1000);
     }
 
@@ -159,12 +155,20 @@ public class SwapGameActivity extends AppCompatActivity {
         btnStartGame.setVisibility(View.VISIBLE);
 
         boolean won = (!isFrozen) && (isLeftSide == targetLeftSide);
-        String resultMsg = won ? "VICTOIRE ! Vous étiez sur la bonne page !" : "DÉFAITE ! Mauvaise page ou écran noir à la fin.";
+        String resultMsg = won ? "🏆 VICTOIRE ! Vous étiez sur la bonne page !" : "❌ DÉFAITE ! Mauvaise page ou écran noir à la fin.";
 
         new AlertDialog.Builder(this)
                 .setTitle("Fin de partie")
                 .setMessage(resultMsg + "\n\nÉtudiante : Amani Ben Amor (Classe B2)")
-                .setPositiveButton("Rejouer", (dialog, which) -> dialog.dismiss())
+                .setPositiveButton("Rejouer", (dialog, which) -> {
+                    dialog.dismiss();
+                    startGame();
+                })
+                .setNegativeButton("Menu", (dialog, which) -> {
+                    dialog.dismiss();
+                    finish();
+                })
+                .setCancelable(false)
                 .show();
 
         tvInstruction.setText(resultMsg);
