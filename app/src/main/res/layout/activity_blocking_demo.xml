@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Demo : UI Thread Blocking vs Asynchrone"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Statut : Prêt. Testez les boutons ci-dessous pour voir l'impact sur le Thread UI."
+        android:textSize="16sp"
+        android:padding="12dp"
+        android:background="#DDDDDD"
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btnBlockUi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bloquer le Thread UI (Thread.sleep 5s)"
+        android:backgroundTint="@android:color/holo_red_dark"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnNonBlock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bonne pratique : Handler / Asynchrone (5s)"
+        android:backgroundTint="@android:color/holo_green_dark" />
+
+</LinearLayout>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayoutColor"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center">
+
+    <TextView
+        android:id="@+id/tvTitleColor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ColorActivity (WizardColor)"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="24dp" />
+
+    <EditText
+        android:id="@+id/etRedInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Niveau Rouge (0-255)"
+        android:inputType="number"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etGreenInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Niveau Vert (0-255)"
+        android:inputType="number"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etBlueInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Niveau Bleu (0-255)"
+        android:inputType="number"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnGetColorName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Get Color Name"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnLightOn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Light On"
+        android:visibility="gone"
+        android:backgroundTint="@android:color/holo_orange_dark" />
+
+</LinearLayout>
